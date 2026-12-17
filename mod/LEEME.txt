@@ -1,0 +1,128 @@
+NOCTUR CLIENT - MOD PARA 1.8.9 (Forge)   v0.4.8
+
+Menu estilo Lunar: MODS (tarjetas ENABLED/DISABLED), SETTINGS y WAYPOINTS.
+Mods: Toggle Sprint, Coordinates, Waypoints y Teams, con Apollo (waypoints y teams del servidor).
+
+COMO COMPILARLO
+El launcher lo compila solo la primera vez. Si preferis hacerlo vos:
+ - En GitHub: subi TODO el contenido de esta carpeta (incluida .github) a un repositorio,
+   entra a Actions > build > Run workflow y baja el artifact "NocturClient-mod".
+   Usa el jar NocturClient-0.4.2.jar (no el "sources").
+ - En tu PC: JDK 8 + Gradle 2.14.1 y en esta carpeta:  gradle setupCIWorkspace build
+
+USO EN EL JUEGO
+- Shift derecho: menu de Noctur. M: waypoints. N: crear waypoint donde estas.
+- R: activa/desactiva el sprint automatico.
+- Todas las teclas se cambian en MODS > Waypoints > Options > Controls.
+- EDIT HUD LAYOUT: arrastra las coordenadas y el sprint donde quieras.
+- /wp add <nombre> [x y z] | del | toggle | list      /team add|remove|list|clear
+- /noctur apollo : muestra el diagnostico en el chat.  /noctur register : reenvia el registro.
+
+APOLLO (servidores con el plugin Apollo)
+Al entrar, el cliente le avisa al servidor que entiende "lunar:apollo". El servidor responde con
+los waypoints de defecto (spawn, etc.) y con los que su plugin vaya mandando (focus, home, HQ).
+Si no aparece nada: SETTINGS > diagnostico muestra que llega. Log: config/noctur_apollo.log
+
+NOVEDADES 0.4.22
+- Nuevo mod Clock: muestra la hora en el HUD (formato 24 horas, AM/PM, sombra, fondo, color y escala).
+- Se quito el mod Block Hit.
+
+NOVEDADES 0.4.21
+- CORRECCION IMPORTANTE: las versiones 0.4.18 a 0.4.20 NO compilaban en tu PC (error en Crosshair: getTeam/isOnSameTeam), por eso el juego seguia cargando la 0.4.17 y no aparecia nada nuevo (Crosshair, Block Hit, Auto Text, cosmeticos compartidos, Nametags, 1.7 Visuals). Arreglado.
+
+NOVEDADES 0.4.20
+- Nuevo mod Nametags: sombra del texto, nametag propio en tercera persona, mensaje al alternar, teclas "Toggle All Nametags" y "Toggle Player Nametags Only", ocultar en F1, opacidad y color del nametag propio.
+- Nuevo mod 1.7 Visuals: Use Item While Digging (romper bloques mientras bloqueas/comes/tensas el arco), Always Swing, y en los engranajes: sin animacion de equipar, particulas al romper y con que items se aplica.
+- Limite: la pose del bloqueo y la posicion de los items en primera persona de 1.7 no se pueden cambiar desde un mod de Forge.
+
+NOVEDADES 0.4.19
+- Nuevo mod "Block Hit": podes pegar con click izquierdo mientras bloqueas con la espada (en 1.8.9 Minecraft descarta esos clicks). Opcion "Solo con espadas".
+- Crosshair: pagina como la de Lunar, con interruptores y un engranaje por cada mira (Normal / Friendly / Enemy) que abre su personalizacion con vista previa.
+
+NOVEDADES 0.4.18
+- Nuevo mod "Crosshair": mira personalizable (normal, aliado y enemigo) con color, tamano, grosor, separacion, punto central, borde y estilo T.
+- Cosmeticos visibles para otros usuarios de Noctur (capa, alas, halo, nieve): hace falta un servidor de cosmeticos (carpeta "servidor"); se configura en el launcher > Ajustes.
+- Se quito la categoria "Fits" (Vampira / Tiburon) del Locker.
+- Boost FPS: mas flags de Java (G1) y opciones de OptiFine (Fast Render, Fast Math, animaciones inteligentes).
+
+NOVEDADES 0.4.17
+- Arreglo en las skins Tiburon y Vampira: los cachetes y el pelo de los costados de la cabeza estaban del lado de atras; ahora estan adelante. Pelo mas liso, como en las imagenes.
+
+NOVEDADES 0.4.16
+- Skins Tiburon y Vampira rehechas con el formato correcto de Minecraft (las anteriores tenian las partes desordenadas), siguiendo tus imagenes de referencia.
+- Nuevo mod "Auto Text" (Mods > Auto Text): hasta 5 atajos que envian un mensaje o comando al chat al apretar una tecla.
+
+NOVEDADES 0.4.15
+- Skins Tiburon y Vampira reemplazadas por las versiones nuevas (identicas a las imagenes de referencia).
+- Tiburon: solo aleta dorsal y cola chicas, como en la imagen. Vampira: sin extras 3D; las alas se eligen aparte con "Alas de demonio".
+
+NOVEDADES 0.4.14
+- Tiburon: aletas pectorales a los costados (aletean), aleta de la cabeza y dorsal mas grandes, cola mas gruesa con aleta caudal grande.
+- Vampira: cuernos y cola de demonio con punta de flecha, a juego con las alas.
+
+NOVEDADES 0.4.13
+- Nuevo cosmetico "Alas de demonio": alas rojas grandes de murcielago en 3D (se activa en Locker > Cosmeticos).
+- Alas de la Vampira rehechas (moradas, de murcielago) y con el angulo corregido: ahora se abren hacia afuera.
+- Tiburon: aleta dorsal alta y cola larga con aleta en media luna.
+
+NOVEDADES 0.4.12
+- Arreglo: el mod 0.4.11 no compilaba (error en las piezas 3D). Corregido.
+
+NOVEDADES 0.4.11
+- Las skins Vampira y Tiburon ahora incluyen piezas 3D (modelos de Blockbench): pelo, orejas, pollera y alas con aleteo en la Vampira; cresta, hocico, aleta dorsal y cola que se mueve en el Tiburon. Se ven en el juego y en la vista previa del Locker (solo vos las ves). El launcher muestra solo la skin plana.
+- Limites: al agacharte o hacer un emote las piezas siguen el cuerpo de forma aproximada; las piezas se dibujan sin sombreado propio fino.
+
+NOVEDADES 0.4.10
+- Menu estilo Locker: la pestana LOCKER reune Cosmeticos, Fits (skins) y Emotes, con buscador, grilla, y tu loadout con vista previa a la derecha.
+- Skins Vampira y Tiburon furry reemplazadas por las que enviaste (PNG 64x64). Las alas, cola y orejas de los modelos Figura/Blockbench NO se muestran: una skin de Minecraft solo cambia la textura.
+
+NOVEDADES 0.4.9
+- Nuevos mods de HUD: Keystrokes, Armor Status y Potion Counter (MODS > tarjeta > opciones; muevelos con EDIT HUD LAYOUT). Vienen apagados: activalos en MODS.
+- Skins nuevas (Vestimenta y launcher): Vampira y Tiburon furry. Son skins propias parecidas a las pedidas, NO los modelos de Sketchfab. Para usar las originales, reemplaza vampire.png / shark.png (carpeta app/cosmetics del launcher y assets/nocturclient/cosmetics del mod) por el PNG de skin 64x64. Se sacaron Pijama de poni y Astronauta.
+- Launcher rediseñado.
+
+NOVEDADES 0.4.8
+- Nieve arreglada: ahora son copos propios (ya no dependen de las particulas del juego) y se ven en primera y tercera persona y en la vista previa.
+- Nuevo mod FREELOOK en MODS (tecla ALT izquierdo): mira alrededor sin girar tu personaje. Opciones: modo de camara, invertir pitch/yaw, modo toggle. (No incluye "Smooth Camera".)
+- Nueva pestana EMOTES (tecla B en el juego abre la rueda): Saludo, Baile, Aplauso, Giro, Victoria y Dab, con animacion. Solo los ves vos; se cortan al moverte o agacharte.
+- Launcher: la pagina Cosmeticos ahora muestra los cosmeticos reales (capa, alas, halo, nieve, poni, astronauta) con vista previa; se aplican al iniciar el juego.
+
+NOVEDADES 0.4.2
+- Nuevos mods: FPS, CPS, Potion Effects, Scoreboard, Cooldowns (Apollo), Zoom, Lighting, Time Changer, Toggle Sneak.
+- EDIT HUD LAYOUT: cada elemento se mueve arrastrando y cambia de tamano con la esquina, la rueda del mouse o el slider Scale.
+
+NOVEDADES 0.3.0
+- Pantalla de inicio de Noctur con el logo (SINGLEPLAYER / MULTIPLAYER / MODS).
+- Waypoints de Apollo (rally, focus, HQ): las coordenadas llegan en ZigZag y ahora se leen bien.
+  Si algun waypoint marca lejos: SETTINGS > "Coordenadas Apollo en ZigZag" y probalo en OFF.
+
+NOVEDADES 0.4.2
+- Pantalla de carga estilo Lunar con el logo de Noctur (reemplaza la de Forge).
+- En el menu de pausa, "Mod Options..." pasa a "Noctur Options..." y abre el menu de HUD/mods.
+
+NOVEDADES 0.4.3
+- El titulo de la ventana ahora dice "Noctur Client 1.8.9".
+- Menu nuevo: COSMETICOS | MODS | VESTIMENTA (+ SETTINGS y WAYPOINTS). Capa Noctur y skin Astronauta con vista previa; se aplican a tu jugador en cualquier servidor (solo los ves vos).
+
+NOVEDADES 0.4.4
+- Capa Noctur nueva (violeta, dragon y eclipse del logo) y menu de cosmeticos reordenado: tarjetas con miniatura, EQUIPADO, vista previa que se gira (arrastrar, FRENTE/ESPALDA).
+
+NOVEDADES 0.4.5
+- Menu del HUD estilo Lunar: logo grande arriba y pestanas COSMETICOS | MODS | VESTIMENTA.
+- Vestimenta: Pijama de poni (con cuerno arcoiris) y Astronauta.
+- Cosmeticos: Capa Noctur, Alas de angel y Nieve (solo los ves vos). Un cosmetico por lugar (capa o alas, un traje).
+- Launcher: si el 3D de la skin no dibuja en tu PC, muestra una vista 2D de respaldo; skin Steve por defecto corregida.
+
+NOVEDADES 0.4.6
+- Cuentas dentro del juego (arriba a la izquierda del menu principal): cambiar de cuenta, agregar no premium (solo el nombre) y premium (Microsoft, con codigo). Para Microsoft hace falta el Client ID de Azure en Ajustes del launcher.
+- Modelo 3D de tu personaje en el menu principal (con el traje que tengas equipado).
+
+WINDOWS "PROTEGIO SU PC" (SmartScreen)
+Aparece porque el .exe no tiene firma digital (cuesta plata). Para que no salga:
+ 1) Antes de descomprimir: clic derecho en el .zip > Propiedades > tildar "Desbloquear" > Aceptar; despues extraer. O
+ 2) Abri "Abrir Noctur.bat" (desbloquea todo y abre el launcher).
+Si igual sale: "Mas informacion" > "Ejecutar de todas formas". Windows lo recuerda y no vuelve a preguntar.
+
+NOVEDADES 0.4.8
+- Launcher: interruptor BOOST FPS (debajo de la barra). Al activarlo: Java con G1 ajustado y opciones de video livianas (distancia 6, graficos rapidos, sin AO, particulas minimas, sin vsync, FPS sin limite, sin sombras, sin mipmaps). Al apagarlo se restauran tus opciones.
+- Cosmeticos nuevos: Alas de dragon (neon violeta) y Halo eclipse (anillo sobre la cabeza). Las alas son un solo cosmetico por lugar (capa, alas de angel o de dragon).

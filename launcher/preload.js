@@ -1,0 +1,19 @@
+const {contextBridge,ipcRenderer}=require('electron');
+contextBridge.exposeInMainWorld('noctur',{
+ getConfig:()=>ipcRenderer.invoke('cfg:get'),
+ setConfig:c=>ipcRenderer.invoke('cfg:set',c),
+ loginOffline:n=>ipcRenderer.invoke('acc:offline',n),
+ loginMicrosoft:()=>ipcRenderer.invoke('acc:ms'),
+ logout:()=>ipcRenderer.invoke('acc:logout'),
+ launch:v=>ipcRenderer.invoke('game:launch',v),
+ openConsole:()=>ipcRenderer.invoke('console:open'),
+ history:()=>ipcRenderer.invoke('console:history'),
+ openMods:()=>ipcRenderer.invoke('open:mods'),
+ buildMod:()=>ipcRenderer.invoke('mod:build'),
+ openData:()=>ipcRenderer.invoke('open:data'),
+ openOf:()=>ipcRenderer.invoke('open:of'),
+ getCosmetic:id=>ipcRenderer.invoke('cosmetic:get',id),
+ getSkin:()=>ipcRenderer.invoke('skin:get'),
+ pickSkin:()=>ipcRenderer.invoke('skin:pick'),
+ on:(ch,fn)=>ipcRenderer.on(ch,(_e,d)=>fn(d))
+});

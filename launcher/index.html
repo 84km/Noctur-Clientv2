@@ -1,0 +1,186 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Noctur Client</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet"><style>
+:root{--bg:#07040d;--panel:#120a1f;--panel2:#1a1030;--line:#2a1a4a;--text:#efe8ff;--mut:#9a8bbd;--acc:#a855f7;--acc2:#7c3aed;--glow:#c084fc;--ok:#4ade80;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,.btn,.brand{font-family:"Chakra Petch",system-ui,sans-serif}
+.app{display:grid;grid-template-columns:64px 1fr;min-height:100vh}
+nav{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0}
+nav button{width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--mut);cursor:pointer;display:grid;place-items:center}
+nav button:hover,nav button.on{background:var(--panel2);color:var(--glow)}
+nav button:focus-visible,.btn:focus-visible,select:focus-visible,.seg button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{padding:18px 26px 40px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.brand{font-size:18px;font-weight:700;letter-spacing:.04em}
+.who{color:var(--mut)}.who b{color:var(--text)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin:0 6px 0 4px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;min-height:360px;display:grid;place-items:center;padding:26px;
+background:radial-gradient(ellipse at 50% 38%,#2b1255 0,#12082a 45%,#07040d 80%)}
+.hero img{position:absolute;left:50%;top:46%;width:min(420px,70%);transform:translate(-50%,-50%);opacity:.9;filter:drop-shadow(0 0 40px #7c3aed99)}
+.launch{position:relative;z-index:1;align-self:end;text-align:center;width:min(420px,100%);margin-top:260px}
+.btn{width:100%;border:0;border-radius:12px;padding:14px 18px;font-size:22px;font-weight:700;letter-spacing:.06em;color:#fff;cursor:pointer;
+background:linear-gradient(180deg,var(--acc),var(--acc2));box-shadow:0 0 28px #a855f766,inset 0 1px 0 #ffffff40}
+.btn:hover{filter:brightness(1.1)}.btn small{display:block;font:500 12px system-ui,sans-serif;letter-spacing:0;opacity:.85;margin-top:2px}
+.btn[disabled]{filter:saturate(.5);cursor:progress}
+.seg{display:inline-flex;gap:4px;background:#0c0618cc;border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:12px}
+.seg button{border:0;background:none;color:var(--mut);padding:6px 16px;border-radius:7px;cursor:pointer;font:600 14px "Chakra Petch",sans-serif}
+.seg button.on{background:var(--acc2);color:#fff}
+.prog{height:4px;background:var(--line);border-radius:4px;margin-top:10px;overflow:hidden;visibility:hidden}.prog i{display:block;height:100%;width:0;background:var(--glow)}
+h2{font-size:18px;margin:26px 0 12px}h2 span{color:var(--mut);font-weight:500;font-size:14px}
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.card .art{height:110px;display:grid;place-items:center;font:700 22px "Chakra Petch",sans-serif}
+.card div:last-child{padding:12px 14px}.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0;color:var(--mut);font-size:13px}
+aside section{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px;margin-bottom:16px}
+aside h3{margin:0 0 10px;font-size:16px}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.row:first-of-type{border-top:0}
+.av{width:30px;height:30px;border-radius:8px;background:var(--panel2);display:grid;place-items:center;color:var(--glow);font:700 13px "Chakra Petch"}
+.row em{margin-left:auto;font-style:normal;color:var(--mut);font-size:12px}
+.sw{width:12px;height:12px;border-radius:3px}
+.empty{color:var(--mut);font-size:13px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}.app{grid-template-columns:52px 1fr}main{padding:14px}}
+@media(prefers-reduced-motion:no-preference){.hero img{animation:fl 7s ease-in-out infinite}}
+@keyframes fl{50%{transform:translate(-50%,-52%)}}
+
+.top{-webkit-app-region:drag;padding-right:150px}
+nav button.on{box-shadow:inset 3px 0 0 var(--glow)}
+.page{display:none}.page.on{display:block}
+.chip{-webkit-app-region:no-drag;display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:8px 14px;border-radius:10px;cursor:pointer;font:600 14px "Chakra Petch",sans-serif}
+.chip:hover{border-color:var(--acc)}
+.soon,.set{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px;margin-bottom:14px;max-width:640px}
+.soon h3{margin:0 0 6px}.soon p{margin:0;color:var(--mut)}
+.set label{display:flex;justify-content:space-between;gap:10px;font-weight:600;margin-bottom:8px}
+.set p{margin:8px 0 0;color:var(--mut);font-size:13px}
+input.tx{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:8px;font:inherit}
+input.tx:focus-visible{outline:2px solid var(--glow)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.sbtn{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:9px 16px;border-radius:9px;cursor:pointer;font:600 14px "Chakra Petch",sans-serif}
+.sbtn:hover{border-color:var(--acc)}.sbtn.pri{background:var(--acc2);border-color:var(--acc2)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;max-width:640px}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:22px;width:min(440px,92vw)}
+dialog::backdrop{background:#000b}
+dialog h2{margin:0 0 14px}.tab{display:none}.tab.on{display:block}
+.tab p{color:var(--mut);font-size:13px;margin:0 0 12px}
+#msg{margin-top:12px;min-height:20px;color:var(--glow);font-size:13px}
+.drow{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:0;padding:26px 20px;background:#0a0612}
+.hero img{position:static;transform:none;width:280px;height:190px;object-fit:cover;object-position:50% 40%;opacity:1;filter:none;animation:none;border-radius:2px}
+.launch{margin-top:0;align-self:center;width:min(280px,100%)}
+.seg{margin:-4px 0 14px;background:#120a1f}
+.btn{background:#7c3aed;box-shadow:none;font-size:20px;border-radius:12px}
+.btn[disabled]{background:#8a63bd;filter:none;opacity:1}
+.boost{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:16px;font:700 11px "Chakra Petch",sans-serif;letter-spacing:.06em;color:#fff}.tg{position:relative;width:70px;height:26px;border-radius:14px;border:1px solid #2c2144;background:#120a1f;cursor:pointer;padding:0;transition:.2s}.tg i{position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#8f7bb8;transition:.2s}.tg b{position:absolute;right:9px;top:6px;font:700 10px "Chakra Petch",sans-serif;color:#6b5a8e}.tg.on{background:#3b1d72;border-color:#8b5cf6}.tg.on i{left:47px;background:#d8b4fe}.tg.on b{right:auto;left:10px;color:#e9d5ff}.prog{background:transparent;height:4px}.prog i{background:#c9a7ff}
+aside section{border-radius:16px;padding:16px}
+.ab{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;background:#3b1d72;border:0;color:#fff;padding:10px;border-radius:10px;font:600 13px "Chakra Petch",sans-serif;cursor:pointer}
+.ab:hover{background:#4c2594}.ab svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fr{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px}.fr button{margin-left:auto;background:none;border:0;color:var(--mut);cursor:pointer}
+.sk{height:196px;background:#0a0612;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;overflow:hidden}
+.skl{display:flex;justify-content:space-between;font-size:11px;margin:8px 2px 10px}.skl span{color:#8b7bd8}.skl b{color:var(--text)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.tile{height:100px;border:0;border-radius:14px;color:#fff;font:700 20px "Chakra Petch",sans-serif;cursor:pointer}
+.tile:hover{filter:brightness(1.12)}
+.tile.c{background:linear-gradient(135deg,#4c1d95,#7c3aed)}.tile.a{background:linear-gradient(135deg,#2e1d7a,#4c2fd0)}
+
+.ld{position:absolute;right:18px;bottom:16px;display:flex;align-items:center;gap:10px;font:600 13px "Chakra Petch",sans-serif}
+.ld>span{color:var(--text)}
+.lb{position:relative;width:38px;height:38px;border-radius:10px;border:2px solid transparent;background:#1a1030;cursor:pointer;display:grid;place-items:center;padding:0;color:#dcd2f5}
+.lb:hover{filter:brightness(1.2)}
+.lb.of{background:#4a1d14;color:#ff8a1f;font:800 15px "Chakra Petch",sans-serif}
+.lb.on{border-color:#22c55e}
+.lb.on::after{content:"";position:absolute;left:-5px;top:-5px;width:12px;height:12px;border-radius:50%;background:#22c55e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2l2 2 4-4.4' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat}
+.lb[disabled]{opacity:.3;cursor:not-allowed;filter:none}
+.lb svg{width:20px;height:20px;fill:currentColor}
+
+.cos{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
+.cosl{display:flex;flex-direction:column;gap:10px}
+.cc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px 14px;cursor:pointer;font:600 15px "Chakra Petch",sans-serif}
+.cc{flex-direction:row;align-items:center;gap:12px;padding:8px 12px}.cc img,.cc i{width:44px;height:44px;object-fit:contain;border-radius:8px;background:#0b0b14;flex:none;display:grid;place-items:center;font-style:normal;font-size:24px}.cc div{display:flex;flex-direction:column;gap:2px;flex:1}.cc em{font:700 11px "Chakra Petch",sans-serif;color:#9a9ab0;font-style:normal}.cc.on em{color:#22c55e}.cosl{max-height:560px;overflow:auto;padding-right:4px}#cov{pointer-events:none}.cosh{font:12px system-ui,sans-serif;color:var(--mut)}
+.cc span{color:var(--mut);font:12px system-ui,sans-serif}.cc:hover{border-color:var(--acc)}.cc.on{border-color:#22c55e;box-shadow:inset 0 0 0 1px #22c55e55}
+.cosv{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-height:420px;display:grid;place-items:center;
+background:radial-gradient(ellipse at 50% 45%,#2c2c3a 0,#1d1d28 60%,#14141c 100%)}
+.cosv canvas{grid-area:1/1;max-width:100%}#snow{pointer-events:none}
+.cosb{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:linear-gradient(0deg,#0009,transparent)}
+.cosb span{font:700 16px "Chakra Petch",sans-serif}
+
+/* ===== rediseno 0.4.30 (estilo mock) ===== */
+:root{--line:#3a1f66}
+.app{grid-template-columns:78px 1fr}
+nav{background:linear-gradient(180deg,#0d0618,#07040d);border-right:1px solid #24113f;gap:12px;padding:16px 0}
+nav button{width:50px;height:50px;border:1px solid #2a1650;background:#120a1f;border-radius:13px}
+nav button.on{background:linear-gradient(180deg,#8b3dff,#5b21b6);color:#fff;border-color:#a855f7;box-shadow:0 0 18px #a855f788;}
+main{padding:14px 28px 30px}
+.top{padding-right:160px;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;font-size:28px;letter-spacing:.02em}.brand span{color:#b45cff}.blogo{width:40px;height:40px;border-radius:9px}
+.chip{background:#0d0618;border:1px solid #3a1f66;border-radius:14px;padding:10px 18px}
+.cols{grid-template-columns:minmax(0,1fr) 340px;gap:24px}
+.hero{display:block;position:relative;padding:0;min-height:0;background:#07040d;border:1.5px solid #a855f7;border-radius:20px;box-shadow:0 0 26px #7c3aed66,inset 0 0 26px #7c3aed33;overflow:hidden}
+.hbg{position:absolute;inset:0;background:url(img/bgl.jpg) left center/auto 100% no-repeat,url(img/bgr.jpg) right center/auto 100% no-repeat,radial-gradient(ellipse at 50% 40%,#2a0f55,#07040d 70%);opacity:.9}
+.hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07040dcc,#07040d33 30%,#07040d33 70%,#07040dcc)}
+.hc{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:20px 24px 10px}
+.hero img.ban{position:static;width:min(450px,80%);height:auto;max-height:270px;object-fit:cover;border-radius:6px;box-shadow:0 0 40px #7c3aed88;filter:none;transform:none;animation:none;margin:0}
+.seg{margin:-4px 0 14px;background:#120a1fee;border:1px solid #3a1f66;border-radius:14px;padding:5px;position:relative;top:-14px;margin-bottom:0}
+.seg button{padding:8px 24px;border-radius:10px;font-size:18px}
+.seg button.on{background:linear-gradient(180deg,#8b3dff,#6d28d9);box-shadow:0 0 14px #a855f7aa}
+.btn{display:flex;align-items:center;justify-content:center;gap:14px;width:min(460px,100%);margin-top:10px;padding:12px 18px;border-radius:14px;border:1px solid #c084fc;background:linear-gradient(180deg,#9a4dff,#6d28d9);box-shadow:0 0 28px #a855f7aa,inset 0 1px 0 #ffffff55;font-size:30px}
+.btn .play{width:34px;height:34px;fill:#fff}.btn .bt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05}.btn small{margin:2px 0 0;font-size:13px}
+.btn[disabled]{background:linear-gradient(180deg,#7e5bb8,#5a3f8c);box-shadow:none}
+.prog{width:min(460px,100%)}
+.hf{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:48px;padding:12px 24px;margin:10px 18px 0;border-top:1px solid #3a1f66;flex-wrap:wrap}
+.hf .boost{display:flex;flex-direction:row;align-items:center;gap:10px;margin:0;font-size:15px}.bolt{width:20px;height:20px;fill:#b45cff}
+.ld{position:static;display:flex;align-items:center;gap:10px;font:600 15px "Chakra Petch",sans-serif}
+.lb{width:46px;height:46px;border-radius:12px;background:#1a1030;border:2px solid #3a1f66}.lb.on{border-color:#22c55e}.lb.of{font-size:19px}
+.nh{display:flex;justify-content:space-between;align-items:center;margin-top:22px}.nh h2{display:flex;align-items:center;gap:12px;margin:0;font-size:26px}.mega{width:30px;height:30px;stroke:#b45cff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nl{display:flex;gap:8px}.nl button{background:#120a1f;border:1px solid #3a1f66;color:#c084fc;border-radius:9px;padding:6px 14px;font:600 13px "Chakra Petch",sans-serif;cursor:pointer}.nl button:hover{border-color:#a855f7}
+.nw{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
+.nc{display:flex;gap:16px;align-items:center;border:1.5px solid #6d28d9;border-radius:18px;background:#0b0615;padding:0 16px 0 0;overflow:hidden;box-shadow:0 0 14px #7c3aed44}
+.nt{width:150px;align-self:stretch;min-height:130px;flex:none;background:#12082a}.nt img{width:100%;height:100%;object-fit:cover;display:block}.n1{display:grid;place-items:center;background:radial-gradient(circle,#4c1d95,#12082a)}.n1 img{width:90px;height:90px;object-fit:contain}
+.nb{display:flex;flex-direction:column;gap:3px;min-width:0}.nb em{align-self:flex-start;background:#3b1d72;color:#e9d5ff;font:700 10px "Chakra Petch",sans-serif;padding:2px 8px;border-radius:5px;font-style:normal}
+.nb h3{margin:2px 0 0;font-size:18px}.nb p{margin:0;color:#b9a9e6;font-size:13px}.nb small{color:#9a8bbd;font-size:12px}
+aside section{background:#0b0615;border:1.5px solid #6d28d9;border-radius:20px;box-shadow:0 0 18px #7c3aed44}
+aside h3{display:flex;align-items:center;gap:8px;font-size:20px}.ai{width:26px;height:26px;stroke:#b45cff;fill:none;stroke-width:1.8;stroke-linecap:round}
+.ab{background:linear-gradient(180deg,#5b2bb0,#3b1d72);border:1px solid #7c3aed;border-radius:11px;font-size:15px;padding:12px}
+.sk{height:250px;background:radial-gradient(ellipse at 50% 85%,#7c3aed55,#0a0612 65%);border:0}
+.skl{font-size:13px}.skl b{color:#fff}
+@media(max-width:1000px){.cols{grid-template-columns:1fr}.nw{grid-template-columns:1fr}}
+</style></head><body><div class="app"><nav aria-label="Principal">
+<button class="on" data-page="home" aria-label="Inicio" title="Inicio"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg></button>
+<button class="" data-page="mods" aria-label="Mods" title="Mods"><svg viewBox="0 0 24 24"><path d="M5 5h6v4h2V5h6v6h-4v2h4v6H5z"/></svg></button>
+<button class="" data-page="cosmetics" aria-label="Cosméticos" title="Cosméticos"><svg viewBox="0 0 24 24"><circle cx="14.5" cy="4.5" r="2"/><path d="M9 21l3-5.5-2.5-2.5 1.5-5 4 2.5 3 1M11 8L7.5 10.5 6 14M12 15.5l3.5 1.5 .5 4"/></svg></button>
+<button class="" data-page="settings" aria-label="Ajustes" title="Ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></button>
+</nav><main>
+<div class="top"><div class="brand"><img src="icon.png" alt="" class="blogo">NOCTUR <span>CLIENT</span></div><button class="chip" id="chip"><span class="dot"></span><span id="chipTxt">Iniciar sesión</span></button></div>
+<section class="page on" id="p-home"><div class="cols"><div>
+<div class="hero"><div class="hbg"></div><div class="hc"><img class="ban" src="img/banner.jpg" alt="Noctur Client">
+<div class="seg" id="vseg" role="group" aria-label="Versión"><button class="on" data-v="1.8.9">1.8.9</button><button data-v="1.7.10">1.7.10</button></div>
+<button class="btn" id="go"><svg class="play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg><span class="bt">INICIAR<small id="sub">Noctur Client 1.8.9</small></span></button><div class="prog" id="pg"><i></i></div></div>
+<div class="hf"><div class="boost"><svg viewBox="0 0 24 24" class="bolt"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg><span>BOOST FPS</span><button class="tg" id="boost" role="switch" aria-checked="false" title="Optimiza el juego para ganar FPS"><i></i><b>OFF</b></button></div>
+<div class="ld"><span>Launchers:</span><button class="lb of" id="lOf" aria-label="OptiFine" title="OptiFine">OF</button><button class="lb" id="lFg" aria-label="Forge" title="Forge"><svg viewBox="0 0 24 24"><path d="M3 5h15c0 3-2 4-4 4.5V11h2.5c.8 0 1.5.7 1.5 1.5V14H7v-1.5C7 11.7 7.7 11 8.5 11H10V9.5C6 9 4 8 3 5zm3 10h13v2H6zm-1 3h15v2H5z"/></svg></button></div></div></div>
+<div class="nh"><h2><svg viewBox="0 0 24 24" class="mega"><path d="M3 10v4h3l7 4V6L6 10zM16 9c1.5 1 1.5 5 0 6M18.5 6.5c3 2.5 3 8.5 0 11"/></svg>Novedades</h2><span class="nl"><button id="tCon">Consola</button><button id="tAcc">Cuentas</button></span></div>
+<div class="nw"><article class="nc"><div class="nt n1"><img src="icon.png" alt=""></div><div class="nb"><em>ACTUALIZACIÓN</em><h3>Noctur Client 0.4.30</h3><p>Menú Locker, skins nuevas y nuevos mods de HUD.</p><small>17 Dic. 2026</small></div></article>
+<article class="nc"><div class="nt"><img src="img/news2.jpg" alt=""></div><div class="nb"><em>COSMÉTICOS</em><h3>Nuevas skins y cosméticos</h3><p>Vampira, tiburón furry, alas, halo y nieve.</p><small>17 Dic. 2026</small></div></article></div></div>
+<aside><section><h3><svg viewBox="0 0 24 24" class="ai"><circle cx="9" cy="8" r="3.4"/><path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6M17 7a3 3 0 010 6M18.5 15c1.8.8 3 2.5 3 5"/></svg>Amigos <span class="empty" id="frN" style="color:#4ade80">0 en línea</span></h3><div id="frL"><p class="empty" style="color:#b9a9e6">Todavía no agregaste amigos.</p></div><button class="ab" id="bFr"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3 20c0-3.5 3-6 7-6M18 8v6M15 11h6"/></svg>Agregar amigos</button></section>
+<section><div class="sk"><canvas id="sk3d" width="260" height="250" aria-label="Modelo 3D de tu skin"></canvas></div><div class="skl"><span>Skin actual:</span><b id="skN">—</b></div><button class="ab" id="bSk" style="margin-top:0"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Skin update</button></section></aside></div></section>
+<section class="page" id="p-mods"><h2>Mods</h2><div class="soon"><h3>Próximamente</h3><p>Acá van a aparecer los módulos de Noctur (HUD, keystrokes, etc.) una vez que esté el mod del cliente.</p></div></section>
+<section class="page" id="p-cosmetics"><h2 style="margin-top:6px">Cosméticos</h2>
+<div class="cos"><div class="cosl" id="cosl"></div>
+<div class="cosv"><canvas id="cov" width="520" height="420" aria-hidden="true"></canvas><canvas id="ck3d" width="520" height="420" aria-label="Vista 3D del cosmético"></canvas><canvas id="snow" width="520" height="420" aria-hidden="true"></canvas><div class="cosb"><span id="cName">Sin cosméticos</span><span class="cosh">Se aplican al iniciar el juego</span></div></div></div></section>
+<section class="page" id="p-settings"><h2>Ajustes</h2>
+<div class="set"><label for="ram">Memoria RAM <b id="ramV">4 GB</b></label><input type="range" id="ram" min="1" max="16" step="1"><p>Tu PC tiene <span id="tot"></span> GB. Para 1.8.9 y 1.7.10 alcanzan 2 a 4 GB.</p></div>
+<div class="set"><label for="java">Ruta de Java (java.exe)</label><input class="tx" id="java" placeholder="Vacío = Java 8 automático"><p>Forge 1.8.9 y 1.7.10 solo andan con Java 8. Si lo dejás vacío, Noctur baja y usa su propio Java 8.</p></div>
+<div class="set"><label for="cid">Client ID de Azure (opcional, avanzado)</label><input class="tx" id="cid" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"><p>No hace falta: el login de Microsoft se abre en una ventana, como en Lunar. Dejalo vacío salvo que quieras usar tu propia app de Azure.</p></div>
+<div class="set"><label for="relay">Servidor de cosméticos (URL)</label><input class="tx" id="relay" placeholder="https://tu-servidor.onrender.com"><p>Para que otros usuarios de Noctur vean tus cosméticos (y vos los de ellos). Todos tienen que usar la misma URL. Dejalo vacío si no tenés un servidor.</p></div>
+<div class="set"><label><span>Abrir la consola al iniciar el juego</span><input type="checkbox" id="auto"></label></div>
+
+<div class="set"><label><span>Mod de Noctur (HUD, waypoints y teams)</span><b id="modSt">…</b></label><p>Se compila solo en tu PC la primera vez que abris 1.8.9: baja Java y Gradle, tarda 10 a 20 minutos y muestra el avance en la consola. Si falla, el juego abre igual sin el mod.</p><div class="acts" style="margin-top:10px"><button class="sbtn pri" id="bBuild">Compilar mod ahora</button></div></div>
+<div class="acts"><button class="sbtn pri" id="bMods">Abrir carpeta de mods</button><button class="sbtn pri" id="bOf">Carpeta de OptiFine</button><button class="sbtn pri" id="bCon">Abrir consola</button><button class="sbtn" id="bDir">Abrir carpeta de datos</button><button class="sbtn" id="bOut">Cerrar sesión</button></div></section>
+</main></div>
+<dialog id="dlg"><div class="drow"><h2 style="margin:0">Iniciar sesión</h2><button class="sbtn" id="dx" aria-label="Cerrar">✕</button></div>
+<div class="seg" id="tabs" role="group"><button class="on" data-t="ms">Microsoft (premium)</button><button data-t="off">No premium</button></div>
+<div style="height:14px"></div>
+<div class="tab on" id="t-ms"><p>Entrás con tu cuenta Microsoft de Minecraft Java Edition. Se abre el navegador con un código.</p><button class="btn" style="font-size:16px" id="bMs">Iniciar con Microsoft</button></div>
+<div class="tab" id="t-off"><p>Elegí un nombre. Sirve para jugar solo o en servidores sin verificación de cuenta.</p><input class="tx" id="nick" maxlength="16" placeholder="Tu nombre de jugador" style="margin-bottom:12px"><button class="btn" style="font-size:16px" id="bOff">Entrar</button></div>
+<div id="msg" role="status"></div></dialog><dialog id="dlgF"><div class="drow"><h2 style="margin:0">Agregar amigo</h2><button class="sbtn" id="fx" aria-label="Cerrar">✕</button></div><p style="color:var(--mut);font-size:13px;margin:0 0 12px">Guardá el nombre de un amigo en tu lista.</p><input class="tx" id="fnick" maxlength="16" placeholder="Nombre de jugador" style="margin-bottom:12px"><button class="btn" style="font-size:16px" id="fok">Agregar</button></dialog><script src="vendor/skinview3d.bundle.js"></script><script src="app.js"></script></body></html>

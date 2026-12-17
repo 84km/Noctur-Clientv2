@@ -1,0 +1,8 @@
+node_modules/
+pkg/
+dist/
+out/
+modsrc/
+build/
+.gradle/
+*.log
